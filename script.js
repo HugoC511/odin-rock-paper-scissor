@@ -3,7 +3,6 @@
 let computerChoice = '';
 function getComputerChoice() { 
     let choice = Math.random();
-    console.log(choice);
     if (choice <= (1/3)) {
         computerChoice = 'Rock'
     }
@@ -13,6 +12,13 @@ function getComputerChoice() {
     else {
         computerChoice = 'Scissor'
     }
-    console.log(computerChoice)
 }
 getComputerChoice();
+
+//Human Choice
+//Prompt the player to enter 'Rock' 'Paper' or 'Scissor' and store it in a variable.
+let humanChoice = '';
+function getHumanChoice() {
+    humanChoice = prompt('Choose Rock Paper or Scissor');
+}
+getHumanChoice();
