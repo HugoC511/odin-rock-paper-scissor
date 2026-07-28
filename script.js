@@ -27,15 +27,11 @@ function getHumanChoice() {
 let humanScore = 0;
 let computerScore = 0;
 
-//Call on the choices function and store the choice in two constant to reuse when calling playRound function.
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-console.log (humanSelection);
-console.log(computerSelection);
-
+//Play a round.
 //Function to play a single round
 function playRound (humanChoice, computerChoice) {
+    console.log (humanSelection);
+    console.log(computerSelection);
     if ((humanChoice === 'rock' && computerChoice === 'scissors') || (humanChoice === 'paper' && computerChoice === 'rock') || (humanChoice === 'scissors' && computerChoice === 'paper')) {
         console.log('You win! ' + humanChoice + ' beats ' + computerChoice + '!');
         humanScore += 1;
@@ -47,9 +43,25 @@ function playRound (humanChoice, computerChoice) {
         console.log('You loose! ' + computerChoice + ' beats ' + humanChoice + '!');
         computerScore += 1;
     }
-    console.log('Your score: ' + humanScore);
-    console.log('Computer score: ' + computerScore);
 };
 
-//Play a round.
-playRound(humanSelection, computerSelection);
+//Play a game (5 rounds)
+function playGame() {
+    for (let i=0; i<5; i+=1) {
+        console.log('Round ' + (i+1));
+        //Call on the choices function and store the choice in two constant to re-use when calling playRound function.
+        humanSelection = getHumanChoice();
+        computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+        console.log('Your score: ' + humanScore);
+        console.log('Computer score: ' + computerScore);
+    }
+
+    if (humanScore > computerScore) {
+        console.log('The winner is: You!');
+    } else {
+        console.log('The winner is: The computer!');
+    }
+};
+
+playGame();
