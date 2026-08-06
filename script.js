@@ -1,3 +1,5 @@
+const playerChoice = document.querySelectorAll('.playerChoice');
+
 //Computer choice
 //Return a random choice between rock paper and scissor and store in a variable
 function getComputerChoice() { 
@@ -29,24 +31,31 @@ let computerScore = 0;
 
 //Play a round.
 //Function to play a single round
-function playRound (humanChoice, computerChoice) {
-    console.log (humanSelection);
-    console.log(computerSelection);
-    if ((humanChoice === 'rock' && computerChoice === 'scissors') || (humanChoice === 'paper' && computerChoice === 'rock') || (humanChoice === 'scissors' && computerChoice === 'paper')) {
-        console.log('You win! ' + humanChoice + ' beats ' + computerChoice + '!');
+function playRound (button, computerChoice) {
+    computerChoice = getComputerChoice();
+    console.log (button);
+    console.log(computerChoice);
+    if ((button === 'rock' && computerChoice === 'scissors') || (button === 'paper' && computerChoice === 'rock') || (button === 'scissors' && computerChoice === 'paper')) {
+        console.log('You win! ' + button + ' beats ' + computerChoice + '!');
         humanScore += 1;
     }
-    else if (humanChoice === computerChoice) {
+    else if (button === computerChoice) {
         console.log('Draw!');
     }
     else {
-        console.log('You loose! ' + computerChoice + ' beats ' + humanChoice + '!');
+        console.log('You loose! ' + computerChoice + ' beats ' + button + '!');
         computerScore += 1;
     }
 };
 
+playerChoice.forEach((button) => {
+    button.addEventListener('click', () =>{
+        playRound(button.id);
+    });
+});
+
 //Play a game (5 rounds)
-function playGame() {
+/*function playGame() {
     for (let i=0; i<5; i+=1) {
         console.log('Round ' + (i+1));
         //Call on the choices function and store the choice in two constant to re-use when calling playRound function.
@@ -64,4 +73,4 @@ function playGame() {
     }
 };
 
-playGame();
+playGame();*/
